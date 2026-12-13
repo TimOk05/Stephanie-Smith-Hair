@@ -11,6 +11,6 @@
 | chocolate-waves.webp | Скриншот 2, верхний ряд, четвёртое фото |
 | stephanie.webp | Скриншот 2, верхний ряд, первое фото |
 
-Кадрирование и WebP подготовлены через FFmpeg. Bodoni Moda и DM Sans загружаются локально, лицензии SIL OFL сохранены в assets/licenses.
+Кадрирование и WebP подготовлены через FFmpeg. [Lora](https://fonts.google.com/specimen/Lora) и DM Sans загружаются локально. Лицензии SIL OFL сохранены в assets/licenses.
 
 Canvas-сцена адаптирует приём из [Flow Field](https://github.com/dprrwt/flow-field) Deepankar Rawat. В примере частицы оставляют след по векторному полю. Здесь направление задаёт форма прядей вокруг зеркала, а градиент блика проходит по линиям один раз при загрузке и откликается на положение указателя. Исходные библиотеки не подключены, лицензия MIT сохранена в assets/licenses.
