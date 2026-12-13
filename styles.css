@@ -101,27 +101,31 @@ summary { list-style: none; }
 .button-rose:hover { background: #ffdae0; }
 .mobile-nav { display: none; }
 
-.hero { position: relative; min-height: clamp(630px, 48.5vw, 720px); display: grid; grid-template-columns: .91fr 1.09fr; align-items: center; }
-.hero-copy { position: relative; z-index: 2; padding-block: 48px 68px; }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  column-gap: clamp(28px, 3vw, 48px);
+  align-items: center;
+  min-height: clamp(630px, 48.5vw, 720px);
+}
+.hero-copy { container-type: inline-size; padding-block: 48px 68px; }
 .eyebrow { font-size: .77rem; font-weight: 700; letter-spacing: .16em; line-height: 1.35; text-transform: uppercase; color: var(--wine); }
 .location { margin-bottom: 27px; color: #f7d5d9; display: flex; align-items: center; gap: 12px; }
 .location::before { content: ''; width: 26px; height: 1px; background: #f1acba; }
 h1, h2 { font-family: var(--display); font-weight: 600; }
 h1 em, h2 em { font-style: normal; }
 h3 { font-weight: 650; }
-.hero h1 { font-size: clamp(60px, 6.9vw, 110px); letter-spacing: -.045em; line-height: 1.02; }
-.hero h1 > * { white-space: nowrap; }
-.hero h1 em { color: var(--rose); }
+.hero h1 { font-size: clamp(48px, 12.5cqi, 86px); letter-spacing: -.045em; line-height: 1.06; }
+.hero h1 em { display: block; color: var(--rose); text-wrap: balance; }
 .hero-intro { max-width: 32ch; margin-block: 25px 26px; color: #ead4d9; font-size: clamp(16px, 1.35vw, 20px); }
-.small-break { display: none; }
-.hero-scene { position: absolute; inset: 0 -27px 0 45.7%; isolation: isolate; }
+.hero-scene { position: relative; align-self: stretch; isolation: isolate; }
 .strands { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .mirror {
   position: absolute;
   z-index: 1;
-  left: 29%;
+  left: 17%;
   top: 8%;
-  width: 58%;
+  width: 70%;
   height: 84%;
   border-radius: 50% 50% 4px 4px / 34% 34% 4px 4px;
   padding: 7px;
@@ -143,8 +147,8 @@ h3 { font-weight: 650; }
   position: absolute;
   z-index: 2;
   top: 66%;
-  left: 16%;
-  width: 23%;
+  left: 3%;
+  width: 27%;
   height: 27.6%;
   transform: rotate(-9deg);
   padding: 5px;
@@ -163,9 +167,7 @@ h3 { font-weight: 650; }
 @media (max-width: 1040px) {
   .masthead { gap: 23px; }
   .hero { min-height: 610px; }
-  .hero-scene { inset-inline-start: 42%; }
-  .mirror { width: 62%; left: 24%; }
-  .detail-photo { left: 13%; width: 26%; }
+  .mirror { width: 74%; left: 15%; }
 }
 @media (max-width: 790px) {
   .masthead { grid-template-columns: 1fr auto; gap: 16px; min-height: 68px; }
@@ -179,9 +181,8 @@ h3 { font-weight: 650; }
   .mobile-nav nav a + a { border-top: 1px solid #c48d994a; }
   .wordmark { font-size: 24px; }
   .hero { min-height: 520px; }
-  .hero-scene { inset: 22px -22px 22px 42%; }
+  .hero-scene { margin-block: 22px; }
   .hero-intro { max-width: 25ch; }
-  .mirror { inset-inline-start: 22%; width: 65%; }
 }
 @media (max-width: 600px) {
   .top { background: radial-gradient(ellipse at 70% 82%, #502731, transparent 63%), var(--night); }
@@ -191,7 +192,7 @@ h3 { font-weight: 650; }
   .location { margin-bottom: 19px; }
   .hero h1 { font-size: clamp(40px, 12.6vw, 69px); }
   .hero-intro { margin-block: 19px 20px; max-width: 31ch; }
-  .hero-scene { position: relative; inset: auto; margin-inline: -19px; height: clamp(360px, 106vw, 495px); margin-top: 10px; }
+  .hero-scene { margin: 10px -19px 0; height: clamp(360px, 106vw, 495px); }
   .mirror { top: 7%; left: 29%; width: 60%; height: 88%; padding: 5px; }
   .mirror::after { inset: -9px -9px 9px 9px; }
   .detail-photo { top: 60%; left: 13%; width: 27%; height: 30%; padding: 4px; }
@@ -334,10 +335,6 @@ h2 em { color: var(--wine); font-weight: inherit; }
 .dialog-link { margin-top: 5px; }
 html:has(.photo-dialog[open]) { overflow: hidden; }
 
-@media (max-width: 1120px) and (min-width: 601px) {
-  .small-break { display: initial; }
-  .hero h1 { font-size: clamp(48px, 8.3vw, 93px); }
-}
 @media (max-width: 790px) {
   .colour-heading { gap: 24px; }
   .colour-heading > p { max-width: 27ch; }
